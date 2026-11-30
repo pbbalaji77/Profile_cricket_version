@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Deep Obsidian Teal & Warm Amber Cinematic Grade */
+  --bg-void: #020b0f;
+  --bg-teal: #071922;
+  --bg-surface: rgba(7, 25, 34, 0.72);
+  --accent-amber: #ff9f43;
+  --accent-gold: #ffb36b;
+  --accent-cyan: #2dd4bf;
+  --text-primary: #eef4f6;
+  --text-muted: #98b1bc;
+  --border-teal: rgba(45, 212, 191, 0.2);
+  --border-amber: rgba(255, 159, 67, 0.38);
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #071922 0%, #020b0f 75%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020b0f;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 159, 67, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 159, 67, 0.7);
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+/* Thicker, Larger Cricket Bat Pointer on interactive navigation links & toggles */
+@media (pointer: fine) {
+  header nav button,
+  header nav a,
+  a,
+  button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-38 24 24)'%3E%3Crect x='20.5' y='2' width='7' height='11' rx='2.2' fill='%232dd4bf' stroke='%23020b0f' stroke-width='1.8'/%3E%3Cpath d='M20 13 L28 13 L31.5 17 L31.5 41.5 C31.5 44 29 45.5 24 45.5 C19 45.5 16.5 44 16.5 41.5 L16.5 17 Z' fill='%23ff9f43' stroke='%23020b0f' stroke-width='1.8'/%3E%3Cline x1='24' y1='16' x2='24' y2='42.5' stroke='%23020b0f' stroke-width='2' stroke-opacity='0.55'/%3E%3C/g%3E%3C/svg%3E") 8 6, pointer;
+  }
+}
+
+/* Subtle dark edge vignette — zero grey washout */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 58%,
+    rgba(1, 6, 9, 0.35) 85%,
+    rgba(1, 5, 8, 0.65) 100%
+  );
+}
+
+/* Deep obsidian glassmorphic panel */
+.cinema-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 28, 38, 0.78) 0%,
+    rgba(2, 11, 15, 0.88) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Anamorphic horizontal flare line */
+.anamorphic-streak {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(45, 212, 191, 0.3) 25%,
+    rgba(255, 179, 107, 0.85) 50%,
+    rgba(45, 212, 191, 0.3) 75%,
+    transparent 100%
+  );
+}
+
+/* Light sweep animation on project posters */
+.poster-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.poster-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -120% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 179, 107, 0.16) 50%,
+    transparent 58%
+  );
+  transform: translateX(-80%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.poster-sheen:hover::after,
+.poster-sheen:focus-within::after {
+  transform: translateX(80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-sheen::after {
+    display: none;
+  }
+}
